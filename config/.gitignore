@@ -1,0 +1,16 @@
+# Configuración con datos sensibles (API keys, contraseñas)
+config/database.php
+
+# Librerías externas (se instalan por separado)
+libs/php-jwt/
+libs/fpdf/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
+error_log
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,52 @@
+# Configuración sensible
+config/database.php
+
+# Librerías externas
+libs/php-jwt/
+libs/fpdf/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+error_log
+
+# IDE
+.vscode/
+.idea/
+
+# Variables de entorno
+.env# Configuración sensible
+config/database.php
+
+# Librerías externas
+libs/php-jwt/
+libs/fpdf/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.log
+error_log
+
+# IDE
+.vscode/
+.idea/
+
+# Variables de entorno
+.env
+config/database.php
+
+# Librerías externas (se instalan por separado)
+libs/php-jwt/
+libs/fpdf/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+*.log
+error_log
+
+# IDE
+.vscode/
+.idea/

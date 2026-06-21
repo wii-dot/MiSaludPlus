@@ -1,0 +1,39 @@
+<?php
+ini_set('display_errors', 0);
+error_reporting(0);
+header('Content-Type: application/json');
+header('Access-Control-Allow-Origin: *');
+
+require_once '../../config/database.php';
+require_once '../../config/jwt.php';
+
+$headers = getallheaders();
+$token = isset($headers['Authorization']) ? str_replace('Bearer ', '', $headers['Authorization']) : null;
+$usuario = verificarToken($token);
+
+if (!$usuario) {
+    echo json_encode(['error' => 'No autorizado']);
+    exit;
+}
+
+try {
+    $db = conectarDB();
+
+    $stmt = $db->prepare("
+        SELECT h.descripcion, h.latitud, h.longitud, h.fecha, c.nombre AS categoria, c.color
+        FROM habitos h
+        JOIN categorias c ON h.categoria_id = c.id
+        WHERE h.usuario_id = ?
+        AND h.latitud IS NOT NULL
+        AND h.longitud IS NOT NULL
+        ORDER BY h.fecha DESC
+    ");
+    $stmt->execute([$usuario['id']]);
+    $puntos = $stmt->fetchAll();
+
+    echo json_encode(['puntos' => $puntos]);
+
+} catch (Exception $e) {
+    echo json_encode(['error' => $e->getMessage()]);
+}
+?>
